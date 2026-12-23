@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python DSA Quest</title>
+<meta name="claude:search" content="A Python data structures and algorithms learning plan for coding interviews. Tick topics and problems, open LeetCode and HackerRank links, reveal Python solutions, save your own code and notes, and earn XP. It looks like a quest trail.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#eef3fa;--card:#fff;--ink:#16294a;--mut:#546683;--line:#c5d3e8;--blue:#2b62b8;--gold:#ffcf3f;--ok:#17805a;--code:#122240;--codeink:#eaf1ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b33;--card:#182849;--ink:#e8f0ff;--mut:#a6b8d8;--line:#304672;--blue:#86b1ff;--ok:#5fd3a5;--code:#09132a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b33;--card:#182849;--ink:#e8f0ff;--mut:#a6b8d8;--line:#304672;--blue:#86b1ff;--ok:#5fd3a5;--code:#09132a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+h1{font:700 2.2rem/1.1 Fredoka,system-ui,sans-serif;margin:0}
+.bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+button{cursor:pointer;font-weight:700}:focus-visible{outline:3px solid var(--gold)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);flex:none;margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topic{margin-left:14px;border-left:5px dotted var(--line);padding:0 0 18px 18px}.topic.done{border-color:var(--ok)}
+summary{cursor:pointer;font-weight:700}
+.topic>details{background:var(--card);border-radius:16px;padding:14px}
+.topic>details>summary{font:600 1.2rem Fredoka,system-ui,sans-serif}
+.p{border-top:1px solid var(--line);padding:10px 0}.p a{color:var(--blue);font-weight:700;flex:1}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
+textarea,.add input{width:100%;margin:6px 0}textarea{min-height:110px;font:13px/1.5 monospace}
+.mut{color:var(--mut);font-size:.9rem}
+main{max-width:720px}.topic{margin:0 0 12px;border:0;padding:0}.topic>details{border:1px solid var(--line);border-left:6px solid var(--line);padding:16px}.topic.done>details{border-left-color:var(--ok)}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;margin:8px 0;z-index:2}.tools>*{min-width:0}#q{flex:1 1 180px}select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px;max-width:100%}
+#go{background:var(--gold);border-color:var(--gold);color:#16294a}button,select,summary{min-height:40px}.p details summary{font-weight:400;color:var(--blue)}.topic>details{scroll-margin-top:150px}
+.token.keyword,.token.boolean{color:#ffcf3f}.token.string{color:#8fe3b0}.token.number{color:#ffab91}.token.function,.token.builtin{color:#8cc4ff}.token.comment{color:#93a5c6}
+:root{--bg:#fff;--card:#fff;--ink:#1f2328;--mut:#656d76;--line:#e5e7eb;--blue:#1f2328;--gold:#1f2328;--ok:#1a7f5a;--code:#f7f7f8;--codeink:#1f2328;--k:#8250df;--s:#116329;--n:#953800}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171717;--card:#171717;--ink:#ededed;--mut:#a3a3a3;--line:#333;--blue:#ededed;--gold:#ededed;--ok:#4cc38a;--code:#222;--codeink:#ededed;--k:#c4a7ff;--s:#8ddba0;--n:#ffb07c}}
+:root[data-theme=dark]{--bg:#171717;--card:#171717;--ink:#ededed;--mut:#a3a3a3;--line:#333;--blue:#ededed;--gold:#ededed;--ok:#4cc38a;--code:#222;--codeink:#ededed;--k:#c4a7ff;--s:#8ddba0;--n:#ffb07c}
+body{font-family:system-ui,sans-serif;line-height:1.6}main{max-width:680px;padding:40px 20px 80px}h1{font:700 1.7rem/1.2 system-ui,sans-serif}.bar{height:6px}
+button,input,textarea,select{border-width:1px;border-radius:6px;font-weight:400}#go{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.topic{margin:0;border-bottom:1px solid var(--line)}.topic>details{border:0;border-radius:0;padding:14px 0}.topic>details>summary{font:600 1.05rem system-ui,sans-serif}.topic.done>details>summary{color:var(--ok)}.topic.done>details>summary::after{content:' ✓'}
+.p{padding:14px 0}.p a{font-weight:600}.p>details{display:inline-block;margin-right:20px;vertical-align:top;font-size:.9rem}.p>details[open]{display:block}.p details summary{color:var(--mut)}
+.token.keyword,.token.boolean{color:var(--k)}.token.string{color:var(--s)}.token.number{color:var(--n)}.token.function,.token.builtin{color:var(--codeink)}.token.comment{color:var(--mut)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head><body><main>
+<h1>Python DSA Quest</h1>
+<p>Clear the trail, one level at a time. Try each problem for 20 to 30 minutes before peeking.</p>
+<b id="rank"></b><div class="bar"><i id="xp"></i></div><div class="mut" id="stat">Loading your progress…</div>
+<div class="tools row"><button id="go">Continue learning</button><button id="rand" hidden>Surprise me</button><button id="rev">Revise</button><input id="q" placeholder="Search problems" aria-label="Search problems"><select id="show" aria-label="Show problems"><option value="">All problems</option><option value="todo">To do</option><option value="done">Solved</option></select><select id="nav" aria-label="Jump to level" hidden><option value="">Jump to level</option></select></div>
+<details class="mut"><summary>How to use this</summary>Open a level, try a problem, then tick it. Write your answer under My solution. Use Revise before interviews.</details><br>
+<div id="map"></div>
+</main><script>window.Prism={manual:true}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script>
+const L='https://leetcode.com/problems/',H='https://www.hackerrank.com/challenges/';
+const T=[
+['Big-O and Python basics','Week 1. Count loops. Learn list, dict, set, Counter and deque. Set lookup is O(1) on average, list lookup is O(n).',[
+['Fizz Buzz (LeetCode)',L+'fizz-buzz/','Check 15 first by joining words.',`def fizzBuzz(n):
+    return [("Fizz"*(i%3==0)+"Buzz"*(i%5==0)) or str(i) for i in range(1,n+1)]`],
+['Contains Duplicate (LeetCode)',L+'contains-duplicate/','A set drops repeats. O(n).',`def containsDuplicate(a):
+    return len(set(a)) < len(a)`]]],
+['Arrays and hashing','Week 2. Trade memory for speed: remember what you have seen.',[
+['Two Sum (LeetCode)',L+'two-sum/','Store value to index, look for the complement.',`def twoSum(a, target):
+    seen = {}
+    for i, x in enumerate(a):
+        if target - x in seen:
+            return [seen[target-x], i]
+        seen[x] = i`],
+['Group Anagrams (LeetCode)',L+'group-anagrams/','Sorted word is the key.',`from collections import defaultdict
+def groupAnagrams(words):
+    g = defaultdict(list)
+    for w in words:
+        g["".join(sorted(w))].append(w)
+    return list(g.values())`],
+['Sales by Match (HackerRank)',H+'sock-merchant/problem','Count each colour, add count // 2.',`from collections import Counter
+def sockMerchant(n, ar):
+    return sum(c//2 for c in Counter(ar).values())`]]],
+['Two pointers and sliding window','Week 3. Move two indexes instead of nesting loops.',[
+['Valid Palindrome (LeetCode)',L+'valid-palindrome/','Clean the string, compare with its reverse.',`def isPalindrome(s):
+    t = [c.lower() for c in s if c.isalnum()]
+    return t == t[::-1]`],
+['Best Time to Buy and Sell Stock (LeetCode)',L+'best-time-to-buy-and-sell-stock/','Track the cheapest day so far.',`def maxProfit(p):
+    low, best = p[0], 0
+    for x in p:
+        low = min(low, x)
+        best = max(best, x-low)
+    return best`],
+['Longest Substring Without Repeating (LeetCode)',L+'longest-substring-without-repeating-characters/','Jump the left edge past the last repeat.',`def lengthOfLongestSubstring(s):
+    last, left, best = {}, 0, 0
+    for i, c in enumerate(s):
+        if c in last:
+            left = max(left, last[c]+1)
+        last[c] = i
+        best = max(best, i-left+1)
+    return best`]]],
+['Stacks and queues','Week 4. Stack: last in, first out. Queue: first in, first out.',[
+['Valid Parentheses (LeetCode)',L+'valid-parentheses/','Push openers, match on closers.',`def isValid(s):
+    st, m = [], {")":"(", "]":"[", "}":"{"}
+    for c in s:
+        if c in m:
+            if not st or st.pop() != m[c]:
+                return False
+        else:
+            st.append(c)
+    return not st`],
+['Daily Temperatures (LeetCode)',L+'daily-temperatures/','Stack of days still waiting for warmth.',`def dailyTemperatures(t):
+    res, st = [0]*len(t), []
+    for i, x in enumerate(t):
+        while st and t[st[-1]] < x:
+            j = st.pop()
+            res[j] = i-j
+        st.append(i)
+    return res`]]],
+['Binary search','Week 5. Halve a sorted range each step. O(log n).',[
+['Binary Search (LeetCode)',L+'binary-search/','Keep the target inside lo..hi.',`def search(a, x):
+    lo, hi = 0, len(a)-1
+    while lo <= hi:
+        m = (lo+hi)//2
+        if a[m] == x:
+            return m
+        if a[m] < x:
+            lo = m+1
+        else:
+            hi = m-1
+    return -1`],
+['Koko Eating Bananas (LeetCode)',L+'koko-eating-bananas/','Binary search on the answer.',`def minEatingSpeed(piles, h):
+    lo, hi = 1, max(piles)
+    while lo < hi:
+        k = (lo+hi)//2
+        if sum((p+k-1)//k for p in piles) <= h:
+            hi = k
+        else:
+            lo = k+1
+    return lo`]]],
+['Linked lists','Week 6. Rewire pointers carefully; slow and fast pointers find cycles.',[
+['Reverse Linked List (LeetCode)',L+'reverse-linked-list/','Flip one arrow at a time.',`def reverseList(head):
+    prev = None
+    while head:
+        head.next, prev, head = prev, head, head.next
+    return prev`],
+['Linked List Cycle (LeetCode)',L+'linked-list-cycle/','Fast meets slow only if there is a loop.',`def hasCycle(head):
+    s = f = head
+    while f and f.next:
+        s, f = s.next, f.next.next
+        if s is f:
+            return True
+    return False`]]],
+['Recursion and backtracking','Week 7. Choose, explore, undo.',[
+['Subsets (LeetCode)',L+'subsets/','Each number doubles the list of subsets.',`def subsets(nums):
+    res = [[]]
+    for n in nums:
+        res += [r+[n] for r in res]
+    return res`],
+['Permutations (LeetCode)',L+'permutations/','Pick a first item, permute the rest.',`def permute(a):
+    if not a:
+        return [[]]
+    return [[x]+p for i, x in enumerate(a)
+            for p in permute(a[:i]+a[i+1:])]`]]],
+['Trees','Week 8. Most answers: solve left, solve right, combine.',[
+['Maximum Depth of Binary Tree (LeetCode)',L+'maximum-depth-of-binary-tree/','1 plus the deeper child.',`def maxDepth(r):
+    return 1+max(maxDepth(r.left), maxDepth(r.right)) if r else 0`],
+['Level Order Traversal (LeetCode)',L+'binary-tree-level-order-traversal/','BFS, one level per loop.',`def levelOrder(root):
+    res, q = [], [root] if root else []
+    while q:
+        res.append([n.val for n in q])
+        q = [c for n in q for c in (n.left, n.right) if c]
+    return res`]]],
+['Heaps','Week 9. heapq is a min-heap, ideal for top K.',[
+['Kth Largest Element (LeetCode)',L+'kth-largest-element-in-an-array/','nlargest keeps a small heap.',`import heapq
+def findKthLargest(a, k):
+    return heapq.nlargest(k, a)[-1]`],
+['Jesse and Cookies (HackerRank)',H+'jesse-and-cookies/problem','Keep mixing the two smallest.',`import heapq
+def cookies(k, A):
+    heapq.heapify(A)
+    n = 0
+    while A[0] < k and len(A) > 1:
+        a, b = heapq.heappop(A), heapq.heappop(A)
+        heapq.heappush(A, a+2*b)
+        n += 1
+    return n if A[0] >= k else -1`]]],
+['Graphs','Week 10. DFS or BFS, and always remember visited nodes.',[
+['Number of Islands (LeetCode)',L+'number-of-islands/','Count each flood fill.',`def numIslands(g):
+    def sink(r, c):
+        if 0<=r<len(g) and 0<=c<len(g[0]) and g[r][c]=="1":
+            g[r][c] = "0"
+            for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                sink(r+dr, c+dc)
+            return 1
+        return 0
+    return sum(sink(r,c) for r in range(len(g)) for c in range(len(g[0])))`],
+['Course Schedule (LeetCode)',L+'course-schedule/','Take courses with no pending prerequisites.',`def canFinish(n, pre):
+    need, nxt = [0]*n, [[] for _ in range(n)]
+    for a, b in pre:
+        nxt[b].append(a)
+        need[a] += 1
+    q = [i for i in range(n) if not need[i]]
+    for x in q:
+        for y in nxt[x]:
+            need[y] -= 1
+            if not need[y]:
+                q.append(y)
+    return len(q) == n`]]],
+['Dynamic programming','Weeks 11 and 12. Define the state, reuse smaller answers.',[
+['Climbing Stairs (LeetCode)',L+'climbing-stairs/','Fibonacci in disguise.',`def climbStairs(n):
+    a, b = 1, 1
+    for _ in range(n-1):
+        a, b = b, a+b
+    return b`],
+['House Robber (LeetCode)',L+'house-robber/','Skip this house, or rob it.',`def rob(a):
+    prev, best = 0, 0
+    for x in a:
+        prev, best = best, max(best, prev+x)
+    return best`],
+['Coin Change (LeetCode)',L+'coin-change/','Fewest coins for every amount up to the target.',`def coinChange(coins, amt):
+    d = [0] + [amt+1]*amt
+    for i in range(1, amt+1):
+        d[i] = min([d[i-c]+1 for c in coins if c <= i], default=amt+1)
+    return d[amt] if d[amt] <= amt else -1`]]]
+];
+const $=s=>document.querySelector(s);
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+let S={},col=null,chain={};
+try{S=JSON.parse(localStorage.getItem('dsaq'))||{}}catch(e){}
+function cache(){try{localStorage.setItem('dsaq',JSON.stringify(S))}catch(e){}}
+function push(k){if(!col)return;chain[k]=(chain[k]||Promise.resolve()).then(()=>col.doc(k).set(S[k])).catch(()=>{$('#stat').textContent='Could not sync. Saved in this browser only.'})}
+function save(k,patch){S[k]={...S[k],...patch,u:Date.now()};cache();push(k)}
+function stats(){
+ const probs=[...document.querySelectorAll('.p')],solved=probs.filter(p=>S[p.id]?.d).length;
+ let topics=0;document.querySelectorAll('.topic').forEach((n,i)=>{const d=!!S['t'+i]?.d;n.classList.toggle('done',d);topics+=d});
+ const xp=solved*10+topics*50,max=probs.length*10+T.length*50;
+ $('#rank').textContent=['Beginner','Learner','Coder','Solver','Interview ready'][Math.min(4,Math.floor(xp/max*4.99))]+', '+xp+' XP';
+ $('#xp').style.width=xp/max*100+'%';
+ $('#stat').textContent=`${topics}/${T.length} topics and ${solved}/${probs.length} problems done. ${col?'Synced to your account.':'Saved in this browser.'}`;
+}
+function tick(k,label){const c=el('input',{type:'checkbox',checked:!!S[k]?.d});c.setAttribute('aria-label',label);c.onchange=()=>{save(k,{d:c.checked});stats()};return c}
+function problem(id,name,url,hint,code){
+ const link=/^https:\/\//.test(url)?el('a',{href:url,target:'_blank',rel:'noopener',textContent:name}):el('b',{textContent:name});
+ const mine=el('textarea',{placeholder:'Your solution and notes, in your own words',value:S[id]?.c||''});mine.setAttribute('aria-label','My solution for '+name);
+ let t;mine.oninput=()=>{S[id]={...S[id],c:mine.value,u:Date.now()};cache();clearTimeout(t);t=setTimeout(()=>push(id),800)};
+ const box=el('div',{className:'p',id},el('div',{className:'row'},tick(id,'Solved '+name),link));
+ if(code)box.append(el('details',{},el('summary',{textContent:'💡 Hint'}),hint),el('details',{},el('summary',{textContent:'🔓 Python solution'}),codeBlock(code)));
+ box.append(el('details',{},el('summary',{textContent:'📝 My solution'}),mine));return box;
+}
+function codeBlock(code){
+ const c=el('code',{className:'language-python',textContent:code}),b=el('button',{textContent:'Copy code'});
+ if(window.Prism?.languages.python)Prism.highlightElement(c);
+ b.onclick=()=>navigator.clipboard.writeText(code).then(()=>b.textContent='Copied',()=>b.textContent='Select the code to copy');
+ return el('div',{},el('pre',{},c),b);
+}
+function open_(i){const d=document.querySelectorAll('.topic>details')[i];$('#q').value=$('#show').value='';filter();d.open=true;d.scrollIntoView()}
+function render(){
+ T.forEach(([name,lesson,list],i)=>{
+  const probs=el('div');
+  $('#nav').append(el('option',{value:i,textContent:`${i+1}. ${name}`}));
+  list.forEach((p,j)=>probs.append(problem('p'+i+'_'+j,...p)));
+  Object.keys(S).filter(k=>k[0]=='c'&&S[k].t==i).forEach(k=>probs.append(problem(k,S[k].n,S[k].l)));
+  const n=el('input',{placeholder:'Add your own problem name'}),l=el('input',{placeholder:'Link (https://…)'}),b=el('button',{textContent:'Add problem'});
+  b.onclick=()=>{if(!n.value.trim())return n.focus();const k='c'+Date.now();save(k,{t:i,n:n.value.trim(),l:l.value.trim()});probs.append(problem(k,S[k].n,S[k].l));n.value=l.value='';stats()};
+  $('#map').append(el('section',{className:'topic'},el('details',{open:i==0},el('summary',{textContent:`Level ${i+1}: ${name}`}),el('p',{textContent:lesson}),el('label',{className:'row'},tick('t'+i,'Completed '+name),'I have completed this topic'),probs,el('details',{className:'add mut'},el('summary',{textContent:'Add your own problem'}),n,l,b))));
+ });
+ stats();
+}
+function jump(done){
+ const a=[...document.querySelectorAll('.p')].filter(p=>!!S[p.id]?.d==done);
+ if(!a.length){$('#stat').textContent=done?'Solve and tick a problem first.':'Every problem is solved. Well done!';return}
+ const p=a[Math.random()*a.length|0];$('#q').value=$('#show').value='';filter();p.closest('.topic>details').open=true;p.querySelectorAll('details').forEach(d=>d.open=false);p.scrollIntoView({block:'center'});p.querySelector('input').focus({preventScroll:true});
+}
+function filter(){const q=$('#q').value.toLowerCase(),f=$('#show').value;document.querySelectorAll('.topic').forEach(t=>{let any=false;t.querySelectorAll('.p').forEach(p=>{const m=p.firstChild.textContent.toLowerCase().includes(q)&&(!f||!!S[p.id]?.d==(f=='done'));p.hidden=!m;any=any||m});t.hidden=!!(q||f)&&!any;if((q||f)&&any)t.firstChild.open=true})}
+$('#rand').onclick=()=>jump(false);$('#rev').onclick=()=>jump(true);$('#q').oninput=filter;$('#show').onchange=filter;
+$('#nav').onchange=e=>{if(e.target.value!=='')open_(+e.target.value);e.target.value=''};
+$('#go').onclick=()=>{const i=T.findIndex((_,i)=>!S['t'+i]?.d);if($('#map').children.length)open_(i<0?0:i)};
+async function load(){
+ if(!window.claude?.use)return;
+ const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;
+ const c=db.collection('data/users/'+await user.id()),snap=await c.get(),cloud={};
+ snap.docs.forEach(d=>cloud[d.id]={...d.data()});
+ return {c,cloud};
+}
+Promise.race([load(),new Promise(r=>setTimeout(r,8000))]).catch(()=>{}).then(r=>{
+ if(r){col=r.c;const local=S;S={...local};for(const k in r.cloud)if(!(local[k]?.u>r.cloud[k].u))S[k]=r.cloud[k];cache();for(const k in S)if(!r.cloud[k]||S[k].u>r.cloud[k].u)push(k)}
+ render();
+});
+</script></body></html>
